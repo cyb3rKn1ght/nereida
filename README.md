@@ -92,7 +92,7 @@ unsigned, so on first launch macOS will refuse to open them as "from an
 unidentified developer." Fix it with:
 
 ```sh
-xattr -cr nereida.app
+xattr -cr /path/to/nereida.app
 ```
 
 (The old right-click-the-app → Open bypass no longer works — Apple removed
