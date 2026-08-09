@@ -1,0 +1,141 @@
+/* Design tokens — single source of truth for the palette repeated across
+   tables and panels. Custom properties cascade through Svelte's scoped
+   styles, so components reference these instead of hardcoding hex values. */
+:root {
+    --bg: #09090b;
+    --bg-raised: #0e0e11;
+    --surface: #18181b;
+    --surface-2: #27272a;
+    --border: #27272a;
+    --border-2: #3f3f46;
+    --border-3: #52525b;
+    --text: #e4e4e7;
+    --text-bright: #f4f4f5;
+    --text-mid: #d4d4d8;
+    --text-soft: #a1a1aa;
+    --text-dim: #71717a;
+    --text-muted: #52525b;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --focus: #6366f1;
+    --accent-strong: #4f46e5;
+    --accent-stronger: #4338ca;
+    --accent-soft: #818cf8;
+    --warn: #fbbf24;
+    --warn-bg: #422006;
+    --warn-border: #854d0e;
+    --ok: #4ade80;
+    --ok-bg: #052e16;
+    --danger: #f87171;
+    --danger-soft: #fca5a5;
+    --danger-bg: #450a0a;
+    --danger-border: #991b1b;
+
+    /* Monospace stack used by terminals, YAML panes, and code. */
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* Table chrome. */
+    --table-radius: 8px;
+    --row-pad: 10px 16px;
+}
+
+html {
+    background-color: var(--bg);
+    text-align: left;
+    color: white;
+}
+
+body {
+    margin: 0;
+    color: white;
+    font-family:
+        "Nunito",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Roboto",
+        "Oxygen",
+        "Ubuntu",
+        "Cantarell",
+        "Fira Sans",
+        "Droid Sans",
+        "Helvetica Neue",
+        sans-serif;
+}
+
+@font-face {
+    font-family: "Nunito";
+    font-style: normal;
+    font-weight: 400;
+    src:
+        local(""),
+        url("assets/fonts/nunito-v16-latin-regular.woff2") format("woff2");
+}
+
+#app {
+    height: 100vh;
+    text-align: left;
+}
+
+/* Shared resource-table chrome. Scoped under .table-wrap so the generic
+   helper classes (.dim, .mono, …) only apply inside tables and never leak
+   into other components that define their own. Each table component renders
+   this markup and no longer carries its own copy of these rules. */
+.table-wrap {
+    border: 1px solid var(--border);
+    border-radius: var(--table-radius);
+    overflow: hidden;
+}
+.table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+.table-wrap thead tr {
+    background: var(--surface);
+}
+.table-wrap th {
+    padding: var(--row-pad);
+    text-align: left;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+}
+.table-wrap td {
+    padding: var(--row-pad);
+    border-top: 1px solid var(--border);
+}
+.table-wrap tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
+.table-wrap tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.01);
+}
+.table-wrap .bright {
+    color: var(--text-bright);
+}
+.table-wrap .dim {
+    color: var(--text-dim);
+}
+.table-wrap .warn {
+    color: var(--warn);
+}
+.table-wrap .cluster {
+    color: var(--text-dim);
+    font-size: 0.78rem;
+}
+.table-wrap .mono {
+    font-family: monospace;
+    font-size: 0.75rem;
+}
+.table-wrap .empty {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+}
+/* The panel scrolls horizontally when narrow; don't wrap into tall rows. */
+.table-wrap td.restarts {
+    width: 1%;
+    white-space: nowrap;
+}

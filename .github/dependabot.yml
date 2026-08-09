@@ -1,0 +1,17 @@
+# Keep the dependency graph patched. nereida runs with the user's kubeconfig
+# credentials, so known-vulnerable dependencies are real exposure, not hygiene
+# noise; weekly grouped bumps keep the PR volume manageable for one maintainer.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

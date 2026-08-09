@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+coverage
+wailsjs
+playwright-report
+test-results
+package-lock.json

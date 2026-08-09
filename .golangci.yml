@@ -1,0 +1,96 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  default: none
+  enable:
+    # Correctness and bug detection.
+    - asasalint
+    - asciicheck
+    - bidichk
+    - copyloopvar
+    - durationcheck
+    - errcheck
+    - errchkjson
+    - errname
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - gocheckcompilerdirectives
+    - gochecksumtype
+    - gocritic
+    - govet
+    - ineffassign
+    - makezero
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - nosprintfhostport
+    - reassign
+    - recvcheck
+    - staticcheck
+    - unconvert
+    - unused
+    - wastedassign
+
+    # Resource and context lifecycle.
+    - bodyclose
+    - contextcheck
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
+
+    # Security and portability.
+    - canonicalheader
+    - gosec
+    - gosmopolitan
+
+    # Maintainability and modern Go.
+    - exptostd
+    - intrange
+    - mirror
+    - misspell
+    - modernize
+    - perfsprint
+    - predeclared
+    - unparam
+    - usestdlibvars
+
+    # API, logging, and serialization correctness.
+    - loggercheck
+    - musttag
+    - sloglint
+
+    # Tests and lint hygiene.
+    - nolintlint
+    - testifylint
+    - testableexamples
+    - thelper
+    - tparallel
+    - usetesting
+
+    # Low-noise formatting checks.
+    - whitespace
+
+  settings:
+    exhaustive:
+      # A default case that handles the remaining enum values (e.g. returning an
+      # "unsupported kind" error) counts as exhaustive — several kind switches
+      # intentionally accept only a subset.
+      default-signifies-exhaustive: true
+    govet:
+      enable-all: true
+      disable:
+        # Field layout is an optimization suggestion, not a correctness rule.
+        - fieldalignment
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+
+  exclusions:
+    generated: lax
+    paths:
+      - frontend/node_modules
