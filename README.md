@@ -87,7 +87,7 @@ in [`SECURITY.md`](SECURITY.md).
 
 Prebuilt macOS (Apple Silicon and Intel) and Linux (x86-64) builds are
 attached to each
-[release](https://github.com/cyb3rKn1ght/k11s/releases). The macOS builds are
+[release](https://github.com/cyb3rKn1ght/nereida/releases). The macOS builds are
 unsigned, so on first launch macOS will refuse to open them as "from an
 unidentified developer." Fix it with:
 
