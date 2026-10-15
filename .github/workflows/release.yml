@@ -51,7 +51,7 @@ jobs:
       - name: Package app bundle
         run: ditto -c -k --sequesterRsrc --keepParent build/bin/nereida.app nereida-macos-arm64.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nereida-macos-arm64
           path: nereida-macos-arm64.zip
@@ -89,7 +89,7 @@ jobs:
       - name: Package app bundle
         run: ditto -c -k --sequesterRsrc --keepParent build/bin/nereida.app nereida-macos-x64.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nereida-macos-x64
           path: nereida-macos-x64.zip
@@ -128,7 +128,7 @@ jobs:
       - name: Package binary
         run: tar -czf nereida-linux-x64.tar.gz -C build/bin nereida
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nereida-linux-x64
           path: nereida-linux-x64.tar.gz
